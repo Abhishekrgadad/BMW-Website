@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081424">
+  <title>BMW i3 50 xDrive — The all-electric 3 Series</title>
+  <meta name="description" content="Look inside the all-electric BMW i3 50 xDrive. Explore its design, choose a finish, see the cockpit light up and uncover the electric drivetrain.">
+  <link rel="icon" href="assets/bmw.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dusk.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="m14.7 1-12 13.2h7.8L9.3 23l12-13.2h-7.8z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8q0-1.3 1.2-.6l12 7.1q1.1.7 0 1.4l-12 7.1Q7 20.5 7 19.2z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 9a8.3 8.3 0 1 1 .5 7"/></symbol>
+  </svg>
+  <header id="header">
+    <div class="bar">
+      <a class="brand" href="#overview" aria-label="BMW i3 overview"><img src="assets/bmw.svg" width="52" height="52" alt="BMW"></a>
+      <nav id="navigation" aria-label="Car tour">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#exterior">Exterior</a>
+        <a href="#interior">Interior</a>
+        <a href="#performance">Performance</a>
+        <a href="#charging">Charging</a>
+      </nav>
+      <div class="actions">
+        <button class="pill specs" data-specs><svg><use href="#tune"/></svg><span>Specifications</span></button>
+        <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="story">
+    <div class="stage">
+      <section class="scene hero active" data-chapter="overview" aria-label="BMW i3 overview">
+        <div class="visual intro">
+          <img class="photo" src="assets/dusk.webp" fetchpriority="high" width="1672" height="941" alt="A blue BMW i3 50 xDrive at dusk, overlooking a mountain lake">
+          <div class="spots" data-parts="lighting,52.5,53.5;cockpit,67,40.8;rims,64,65"></div>
+        </div>
+        <div class="hero-copy copy">
+          <p class="eyebrow">The new</p>
+          <h1>BMW i3</h1>
+          <p class="variant">50 xDrive<span class="divide"></span><span class="electric"><svg><use href="#bolt"/></svg>All-electric</span></p>
+          <button class="film-trigger" id="playFilm"><span class="play-icon"><svg><use href="#play"/></svg></span>Watch film</button>
+        </div>
+        <div class="data-row copy">
+          <dl class="stats">
+            <div><dt>Max. power</dt><dd>469 <small>hp</small></dd></div>
+            <div><dt>0–100 km/h</dt><dd>4.7 <small>s</small></dd></div>
+            <div><dt>Max. range (WLTP)</dt><dd>912 <small>km</small></dd></div>
+          </dl>
+        </div>
+        <a class="explore copy" href="#exterior"><span class="mouse"></span>Scroll to explore</a>
+      </section>
+      <section class="scene lights" data-chapter="exterior" aria-label="Exterior lighting" inert>
+        <div class="visual light-image">
+          <img class="photo" src="assets/light.webp" alt="Twin LED headlights in a single black housing">
+          <img class="photo rear" data-src="assets/tail.webp" alt="Rear view of the slim L-shaped light signature">
+          <div class="spots front-spot" data-parts="lighting,72,51"></div>
+          <div class="spots rear-spot" data-parts="taillights,61,46"></div>
+        </div>
+        <div class="copy title-block">
+          <p class="eyebrow">Exterior</p>
+          <h2 id="lamp-title">Twin headlights</h2>
+          <p class="lede" id="lamp-text">A fine line of light brings the two kidney grilles and LED headlights together.</p>
+          <div class="switch" role="group" aria-label="View lighting">
+            <button aria-pressed="true" data-lamp="front">Front</button><button aria-pressed="false" data-lamp="rear">Rear</button>
+          </div>
+        </div>
+      </section>
+      <section class="scene paint" data-chapter="exterior" aria-label="Body and paint" inert>
+        <div class="studio"></div>
+        <div class="copy chapter-title"><p class="eyebrow">Exterior</p><h2>Body &amp; paint</h2></div>
+        <div class="visual profile">
+          <img class="photo selection" data-src="assets/paint0.webp" alt="M Le Castellet Blue BMW i3 in profile">
+          <div class="spots" data-parts="taillights,15,36;handles,49.2,38.2;rims,75.6,52;port,21,38"></div>
+        </div>
+        <div class="copy finish" id="paint-choice"><div class="palette" role="group" aria-label="Paint colour"></div><span aria-live="polite">M Le Castellet Blue</span></div>
+      </section>
+      <section class="scene inside" data-chapter="interior" aria-label="Driver’s cockpit" inert>
+        <div class="visual dashboard">
+          <img class="photo" data-src="assets/ignition.webp" alt="White steering wheel and Panoramic iDrive display across the dashboard">
+          <video class="photo" id="ignition" muted playsinline preload="none" data-src="assets/ignition.mp4" aria-hidden="true"></video>
+          <div class="spots" data-parts="wheel,21,54;vision,39,25;screen,52,49;ambient,75,53"></div>
+        </div>
+        <div class="copy title-block">
+          <p class="eyebrow">Interior</p>
+          <h2>Panoramic iDrive</h2>
+          <p class="lede">Across the base of the windscreen, speed and navigation stay in your line of sight.</p>
+          <button id="replay" class="text-button"><svg><use href="#restart"/></svg>Replay welcome</button>
+        </div>
+      </section>
+      <section class="scene cabin" data-chapter="interior" aria-label="Cabin materials" inert>
+        <div class="visual upholstery">
+          <img class="photo selection" data-src="assets/cabin0.webp" alt="Digital White seats and centre console">
+          <div class="spots" data-parts="seats,42,49;roof,51,7;rear,17,53"></div>
+        </div>
+        <div class="copy title-block">
+          <p class="eyebrow">Interior</p>
+          <h2>Cabin finishes</h2>
+          <div class="finish" id="cabin-choice"><div class="palette" role="group" aria-label="Upholstery colour"></div><span aria-live="polite">Digital White</span></div>
+        </div>
+      </section>
+      <section class="scene action" data-chapter="performance" aria-label="Acceleration and handling" inert>
+        <div class="visual driving">
+          <img class="photo" data-src="assets/driving.webp" alt="BMW i3 on a mountain road">
+          <video id="road" class="photo" preload="none" data-src="assets/road.mp4" muted playsinline loop aria-hidden="true"></video>
+        </div>
+        <div class="copy title-block">
+          <p class="eyebrow">Performance</p>
+          <h2>4.7 <span>s</span></h2>
+          <p class="subtitle">From 0 to 100 km/h</p>
+          <button class="pill detail-button" data-detail="joy"><span class="plus"></span>Driving dynamics</button>
+        </div>
+        <button class="circle copy" id="motion" aria-label="Pause driving video"><svg><use href="#pause"/></svg></button>
+      </section>
+      <section class="scene engineering" data-chapter="performance" aria-label="Drivetrain cutaway" inert>
+        <div class="visual xray">
+          <img class="photo" data-src="assets/chassis.webp" alt="Cutaway showing the front and rear motors and high-voltage battery">
+          <div class="scan"></div>
+          <div class="spots" data-parts="frontMotor,35,66;battery,52,57;rearMotor,67,41"></div>
+        </div>
+        <div class="copy title-block">
+          <p class="eyebrow">Performance</p>
+          <h2>Electric xDrive</h2>
+          <p class="lede">One motor on each axle delivers all-wheel drive with a combined 645 Nm of torque.</p>
+          <button class="text-button" data-detail="battery"><span class="plus"></span>Battery design</button>
+        </div>
+      </section>
+      <section class="scene energy" data-chapter="charging" aria-label="High-power charging" inert>
+        <div class="visual power">
+          <img class="photo" data-src="assets/charge.webp" alt="An i3 connected to a public charging point">
+          <div class="spots" data-parts="port,35,59"></div>
+        </div>
+        <div class="copy title-block">
+          <p class="eyebrow">Charging</p>
+          <h2>21 <span>min</span></h2>
+          <p class="subtitle">10–80% at a fast charger</p>
+          <div class="charge-graph" aria-hidden="true"><div class="level"><span></span></div><span id="percentage">80%</span></div>
+          <p class="lede">The 800-volt system accepts up to 400 kW of DC power under ideal conditions.</p>
+          <button class="pill detail-button" data-detail="port"><span class="plus"></span>Charging options</button>
+        </div>
+      </section>
+      <section class="scene final" data-chapter="charging" aria-label="Tour summary" inert>
+        <div class="visual sunset"><img class="photo" data-src="assets/sea.webp" alt="The blue i3 in profile at the water’s edge"></div>
+        <div class="copy recap">
+          <p class="eyebrow">All-electric</p><h2>BMW i3 50 xDrive</h2>
+          <div class="recap-links"><button class="pill solid" data-specs>View specifications</button><a class="text-button" href="#overview"><svg><use href="#restart"/></svg>Back to start</a></div>
+        </div>
+        <p class="copy credits">Independent model showcase<span> · </span><button data-specs>Sources &amp; model notes</button></p>
+      </section>
+    </div>
+  </main>
+  <button class="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+  <audio id="ambient" loop preload="none" src="assets/ambience.mp3"></audio>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-view">
+      <button class="circle close" aria-label="Close detail" autofocus><svg><use href="#cross"/></svg></button>
+      <div class="detail-media"></div>
+      <div class="detail-info">
+        <div class="eyebrow" id="detail-group"></div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-body"></p>
+        <div id="related"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="film" aria-label="BMW i3 driving film">
+    <button class="circle close" aria-label="Close film" autofocus><svg><use href="#cross"/></svg></button>
+    <video id="feature" src="assets/film.mp4" poster="assets/driving.webp" playsinline preload="none" controls aria-label="The BMW i3 driving through the mountains, with an instrumental soundtrack"></video>
+  </dialog>
+  <dialog id="spec-sheet" aria-labelledby="spec-title">
+    <div class="sheet-content">
+      <div class="sheet-bar"><div class="eyebrow">Specifications</div><button class="circle close" aria-label="Close specifications" autofocus><svg><use href="#cross"/></svg></button></div>
+      <h2 id="spec-title">BMW i3 50 xDrive</h2>
+      <img class="spec-car" alt="BMW i3 in profile" loading="lazy" src="assets/paint0.webp">
+      <div id="specs-list"></div>
+      <div class="notes" id="notes">
+        <h3>Sources &amp; model notes</h3>
+        <p>European model. Equipment varies by market and some features shown are optional. WLTP figures are for comparison. Speed, weather, wheels and load affect actual range. Peak charging power and minimum charging time require a compatible charger and suitable battery temperature.</p>
+        <p>Independent showcase. The opening scene is an AI illustration. Vehicle photography, video footage and technical artwork are from BMW.</p>
+        <p class="sources"><a href="https://www.bmw.co.uk/en/all-models/3-series/saloon/bmw-i3-saloon.html" target="_blank" rel="noopener">BMW model guide</a><a href="https://www.bmw.de/de/neufahrzeuge/3er/limousine/bmw-i3-limousine-technische-daten.html" target="_blank" rel="noopener">Technical data</a><a href="https://www.press.bmwgroup.com/global/article/detail/T0460993EN/the-new-bmw-3-series" target="_blank" rel="noopener">BMW PressClub</a></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
