@@ -1,6 +1,6 @@
 # BMW Website
 
-[Explore the live site](https://bmw-i3-explore-50.sujay-4548.chatgpt.site/) · [Run locally](#run-locally) · [Edit the tour](#edit-the-tour)
+[Explore the live site](https://bmw-i3-explore-50.sujay-4548.chatgpt.site/) · [Run locally](#run-locally) · [Edit the tour](#edit-the-tour) · [Deploy on Render](#deploy-on-render)
 
 An interactive tour of the **BMW i3 50 xDrive** built with HTML, CSS and vanilla JavaScript. Scroll through nine scenes, from a close-up of the headlights to a cutaway of the electric drivetrain. Select a **+** marker to open a detail view and follow links to related parts.
 
@@ -22,7 +22,7 @@ Scroll or swipe to move through the tour. **Page Up** and **Page Down** step thr
 
 ## Run locally
 
-You need Git and Python 3.7 or later for these commands. The website has no build step, package dependencies or API keys.
+You need Git and Python 3.7 or later for these commands. You can preview the source directly. No package installation or API keys are required.
 
 ```sh
 git clone https://github.com/Abhishekrgadad/BMW-Website.git
@@ -54,11 +54,34 @@ The browser handles scrolling. `requestPaint()` schedules animation frames and `
 
 To adjust how far a visitor scrolls between scenes, change `positions` in `main.js`. Each value is a distance from the top in viewport heights. Keep one value per scene and update the zero-based `chapters` indexes if you reorder scenes.
 
-## Deploy
+## Deploy on Render
 
-Serve `index.html`, `style.css`, `main.js` and the entire `assets/` directory together on a static host. Use the repository root as the publish directory and leave the build command empty. Keep file names case-sensitive, including `Inter.ttf`.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Abhishekrgadad/BMW-Website)
 
-After deployment, open the [interior chapter](https://bmw-i3-explore-50.sujay-4548.chatgpt.site/#interior) on the live demo as a reference. On your deployment, check that `/#interior` opens the cockpit, the finish swatches change the image, and the film plays with its own controls.
+The button opens Render with this repository selected. Review the **bmw-i3-tour** static site from [render.yaml](render.yaml) and approve the deployment. The Blueprint uses manual deployments for future updates. To publish every push to `main`, change `autoDeployTrigger` to `commit` in the Blueprint.
+
+If you prefer to connect the repository from Render’s **New → Static Site** screen, use these settings.
+
+| Setting | Value |
+| --- | --- |
+| Repository | `Abhishekrgadad/BMW-Website` |
+| Branch | `main` |
+| Root directory | Leave blank |
+| Build command | `bash build.sh` |
+| Publish directory | `dist` |
+
+### Preview the production build
+
+From the repository root, run the following commands in Bash.
+
+```sh
+bash build.sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+[build.sh](build.sh) recreates `dist/` with the HTML, CSS, JavaScript and all assets. Edit the source files in the repository root because each build replaces the output directory.
+
+Open [the cockpit](http://127.0.0.1:8000/#interior) and try the cabin swatches. Return to **Overview** to test the film. After publishing, repeat these checks at your Render URL.
 
 ## Sources and credits
 
